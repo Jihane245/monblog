@@ -1,50 +1,19 @@
-<!doctype html>
-<html lang="fr">
-<head>
-    <meta charset="UTF-8" />
-    <link rel="stylesheet" href="style.css" />
-    <title>Mon Blog</title>
-</head>
+<?php
+require_once "Modele.php";
+require_once "billet.php";
+require_once "vueAccueil.php";
 
-<body>
-<div id="global">
+try {
+    $modele = new Modele();
+    $billet = new Billet($modele);
 
-    <header>
-        <a href="index.php">
-            <h1 id="titreBlog">Mon Blog</h1>
-        </a>
-        <p>Bienvenue sur ce blog.</p>
-    </header>
+    $billets = $billet->liste();
 
-    <div id="contenu">
-        <?php
-        $bdd = new PDO('mysql:host=localhost;dbname=blog;charset=utf8','root','');
-        $billets = $bdd->query(
-            'SELECT BIL_ID as id, BIL_DATE as date, BIL_TITRE as titre, BIL_CONTENU as contenu 
-             FROM T_BILLET ORDER BY BIL_ID DESC'
-        );
+    $vue = new VueAccueil();
+    $vue->afficher($billets);
 
-        foreach ($billets as $billet):
-        ?>
-
-        <article>
-            <header>
-                <h1 class="titreBillet"><?= htmlspecialchars($billet['titre']) ?></h1>
-                <time><?= $billet['date'] ?></time>
-            </header>
-
-            <p><?= nl2br(htmlspecialchars($billet['contenu'])) ?></p>
-        </article>
-
-        <hr />
-
-        <?php endforeach; ?>
-    </div>
-
-    <footer id="piedBlog">
-        Blog réalisé avec PHP, HTML5 et CSS.
-    </footer>
-
-</div>
-</body>
-</html>
+} catch (Exception $e) {
+    require_once "vueErreur.php";
+    $vueErr = new VueErreur();
+    $vueErr->afficher($e->getMessage());
+}
