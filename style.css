@@ -1,43 +1,96 @@
-/* Pour pouvoir utiliser une hauteur (height) ou une hauteur minimale
-   (min-height) sur un bloc, il faut que son parent direct ait lui-même une
-   hauteur déterminée (donc toute valeur de height sauf "auto": hauteur en
-   pixels, em, autres unités...).
-   Si la hauteur du parent est en pourcentage, elle se réfère alors à la
-   hauteur du «grand-père», et ainsi de suite.
-   Pour pouvoir utiliser un "min-height: 100%" sur div#global, il nous faut:
-   - un parent (body) en "height: 100%";
-   - le parent de body également en "height: 100%". */
+/* ============================
+   GLOBAL PAGE
+============================ */
 html, body {
     height: 100%;
+    margin: 0;
+    padding: 0;
+    background: #f5f5f5;
+    font-family: "Inter", Arial, sans-serif;
+    color: #333;
 }
 
-body {
-    color: #bfbfbf;
-    background: black;
-    font-family: 'Futura-Medium', 'Futura', 'Trebuchet MS', sans-serif;
-}
-
-h1 {
-    color: white;
-}
-
-.titreBillet {
-    margin-bottom : 0px;
-}
-
-#global {
-    min-height: 100%;  /* Voir commentaire sur html et body plus haut */
-    background: #333534;
-    width: 70%;
-    margin: auto;	/* Permet de centrer la div */
-    text-align: justify;
-    padding: 5px 20px;
-}
-
-#contenu {
-    margin-bottom : 30px;
-}
-
-#titreBlog, #piedBlog {
+/* ============================
+   HEADER
+============================ */
+header {
     text-align: center;
+    padding: 30px 20px;
+    background: #ffffff;
+    border-bottom: 1px solid #e0e0e0;
+}
+
+/* TITRE PRINCIPAL - COULEUR BEIGE DORÉ */
+#titreBlog {
+    font-size: 32px;
+    margin: 0;
+    color: #b69f77; /* beige doré */
+}
+
+header p {
+    font-size: 15px;
+    margin-top: 8px;
+    color: #555;
+}
+
+/* ============================
+   PAGE CONTAINER
+============================ */
+#global {
+    width: 70%;
+    margin: 40px auto;
+    padding: 25px 40px;
+    background: white;
+    border-radius: 10px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+}
+
+/* ============================
+   ARTICLE / BILLET
+============================ */
+article {
+    background: #fafafa;
+    padding: 20px 25px;
+    border-left: 4px solid #b69f77; /* beige doré */
+    border-radius: 8px;
+    margin-bottom: 30px;
+}
+
+/* TITRES DES ARTICLES - COULEUR BEIGE DORÉ */
+.titreBillet {
+    margin: 0;
+    font-size: 22px;
+    color: #b69f77; /* beige doré */
+}
+
+time {
+    font-size: 13px;
+    color: #777;
+}
+
+article p {
+    margin-top: 10px;
+    line-height: 1.6;
+    font-size: 15px;
+}
+
+/* ============================
+   SEPARATOR
+============================ */
+hr {
+    border: none;
+    border-top: 1px solid #ddd;
+    margin: 30px 0;
+}
+
+/* ============================
+   FOOTER
+============================ */
+#piedBlog {
+    text-align: center;
+    padding: 15px;
+    font-size: 13px;
+    color: #666;
+    margin-top: 40px;
+    border-top: 1px solid #e0e0e0;
 }
